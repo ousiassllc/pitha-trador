@@ -142,8 +142,8 @@ func TestShell_HeaderShowsLogoBeforeNav(t *testing.T) {
 		t.Errorf("logo link must go to / (the Home screen, issue #896); link=%s", logoLink)
 	}
 	img := regexp.MustCompile(`<img\b[^>]*>`).FindString(logoLink)
-	if !strings.Contains(img, `src="/static/img/logo.svg"`) || !strings.Contains(img, `alt=""`) {
-		t.Errorf("logo must be /static/img/logo.svg with empty alt (the adjacent text names the app); img=%s", img)
+	if !strings.Contains(img, `src="/static/img/logo-64.png"`) || !strings.Contains(img, `alt=""`) {
+		t.Errorf("logo must be /static/img/logo-64.png with empty alt (the adjacent text names the app); img=%s", img)
 	}
 	if !strings.Contains(logoLink, "Pitha Trador") {
 		t.Errorf("logo link must show the app name; link=%s", logoLink)

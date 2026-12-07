@@ -53,12 +53,14 @@ import (
 // verified installer found by a check restarts the app, so it stays on a
 // single, explicit Settings screen.
 //
-// `#header-logo` (issue #238) is the app logo (`/static/img/logo.svg`,
-// embedded from static/src/img, same "P" mark as the desktop icon
+// `#header-logo` (issue #238) is the app logo (`/static/img/logo-64.png`,
+// embedded from static/src/img, same candle-in-ring mark as the desktop icon
 // cmd/desktop/build/appicon.png) plus the app name, leading the nav in
 // one flex group so the `justify-between` spacing of the version /
 // StatusDot / Kill Switch items is unchanged. The `<img>` has an empty
-// alt since the adjacent text already names the app.
+// alt since the adjacent text already names the app. The PNG is the 64px
+// pixel-snapped small-size mark shown at 32px (h-8 w-8, 2x for HiDPI);
+// logo.svg stays for larger placements (issue #1246).
 //
 // current is the page's main-navigation entry (layout.Shell passes it
 // through): MainNav marks that link `aria-current="page"` (issue #631).
@@ -82,7 +84,7 @@ templ Header(state domain.SystemState, current NavItem) {
 				href="/"
 				data-testid="header-logo"
 			>
-				<img class="h-8 w-8" src="/static/img/logo.svg" width="32" height="32" alt=""/>
+				<img class="h-8 w-8" src="/static/img/logo-64.png" width="32" height="32" alt=""/>
 				<span>Pitha Trador</span>
 			</a>
 			@MainNav(current)

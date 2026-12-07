@@ -13,9 +13,13 @@ static/wailsjs/
 # Wails build output - except our customized NSIS installer template
 # (issue #65: silent-install auto-relaunch, cmd/desktop/build/windows/
 # installer/project.nsi) and the app icon source asset
-# (cmd/desktop/build/appicon.png - consumed by `wails build` to generate
-# icon.ico/.icns, not produced by it), both of which are force-added
-# (`git add -f`) and tracked despite this rule - a `!` negation cannot
+# (cmd/desktop/build/appicon.png - consumed by `wails build`, not produced by
+# it) and the hand-tuned icons (issue #1246: windows/icon.ico, which
+# `wails build` only generates from appicon.png when the file is missing, so
+# the tracked one keeps the 16/32px pixel-snapped frames; darwin/iconfile.icns,
+# the Apple-grid icns, which Wails v2.16.0 does not read - it always
+# regenerates the .app's icns from appicon.png), all of which are
+# force-added (`git add -f`) and tracked despite this rule - a `!` negation cannot
 # re-include a file under an already-excluded parent directory.
 cmd/desktop/build/
 
