@@ -75,7 +75,7 @@ static/
     │   └── lightweight-charts-style-hash.test.ts   # CSPの`style-src`hashとインストール版`lightweight-charts`の一致検証（`bun test`）
     ├── img/
     │   ├── logo.svg               # アプリロゴ（大きい場所用、go:embed対象）
-│   └── logo-64.png            # アプリロゴ 64px ピクセルスナップ版（Header 32px表示用、go:embed対象）
+    │   └── logo-64.png            # アプリロゴ 64px ピクセルスナップ版（Header 32px表示用、go:embed対象）
     ├── vendor/
     │   ├── htmx.min.js            # checked-in、go:embed対象（`layout/shell.templ`が`/static/vendor/htmx.min.js`で参照）
     │   └── theme-init.js          # checked-in、go:embed対象（保存済みのライト/ダーク選択を初回描画前に`<html data-theme>`へ反映する通常の`<script>`。`layout/shell.templ`の`<head>`が読む。issue #978）
