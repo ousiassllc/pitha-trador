@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pitha Trador">
-  <title>Pitha Trador</title>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffffff" stroke="#e7e7e5" stroke-width="2"/>
-  <path fill="#050505" fill-rule="evenodd" d="M19 16h16c7.5 0 12 4 12 10.5S42 37.5 35 37.5h-3V47h4v3H19v-3h4V19h-4zM32 19v15.5h3c4.5 0 7-3.5 7-8s-2.5-7.5-7-7.5z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Nefos Trader">
+  <title>Nefos Trader</title>
+  <path d="M 15.0400,0 L 48.9600,0 A 15.0400,15.0400 0 0 1 64,15.0400 L 64,48.9600 A 15.0400,15.0400 0 0 1 48.9600,64 L 15.0400,64 A 15.0400,15.0400 0 0 1 0,48.9600 L 0,15.0400 A 15.0400,15.0400 0 0 1 15.0400,0 Z" fill="#1c1c1a"/>
+  <g transform="scale(0.06250000)">
+    <path fill-rule="evenodd" d="M812.000,512.000 A300.000,300.000 0 1 1 212.000,512.000 A300.000,300.000 0 1 1 812.000,512.000Z M792.082,512.000 A280.082,260.166 0 1 1 231.918,512.000 A280.082,260.166 0 1 1 792.082,512.000Z" fill="#f5f5f4"/>
+    
+<g fill="none" stroke="#f5f5f4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M512,348 L512,410" stroke-width="12.0"/>
+  <path d="M512,632 L512,686" stroke-width="12.0"/>
+  <path d="M 482,410 L 542,410 A 6,6 0 0 1 548,416 L 548,626 A 6,6 0 0 1 542,632 L 482,632 A 6,6 0 0 1 476,626 L 476,416 A 6,6 0 0 1 482,410 Z" stroke-width="19.9"/>
+</g>
+  </g>
+  <path d="M 14.4400,0.6000 L 49.5600,0.6000 A 14.4400,14.4400 0 0 1 63.4000,14.4400 L 63.4000,49.5600 A 14.4400,14.4400 0 0 1 49.5600,63.4000 L 14.4400,63.4000 A 14.4400,14.4400 0 0 1 0.6000,49.5600 L 0.6000,14.4400 A 14.4400,14.4400 0 0 1 14.4400,0.6000 Z" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.6"/>
 </svg>

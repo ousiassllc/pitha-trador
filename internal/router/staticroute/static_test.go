@@ -188,9 +188,10 @@ func TestNew_StaticRouteServesLogo(t *testing.T) {
 }
 
 // The logo is an <img>, so the page's CSS variables cannot reach it. Its fixed
-// colors must be the brand-guide Light token values (--surface #ffffff,
-// --border #e7e7e5, --ink #050505); the white tile keeps it visible on the Dark
-// header too. Any other color is outside the tokens (issue #1012).
+// hex colors must be the app-icon family frame's two values (tile #1c1c1a,
+// ring/glyph bone #f5f5f4); the dark tile keeps it visible on both the Light
+// and Dark header. Any other hex color is outside the frame (issues #1012,
+// #1246).
 func TestNew_LogoUsesBrandTokenColors(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	engine := router.New()
@@ -201,14 +202,14 @@ func TestNew_LogoUsesBrandTokenColors(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, rec.Code)
 	}
 
-	allowed := map[string]bool{"#ffffff": true, "#e7e7e5": true, "#050505": true}
+	allowed := map[string]bool{"#1c1c1a": true, "#f5f5f4": true}
 	colors := regexp.MustCompile(`#[0-9a-fA-F]{3,8}\b`).FindAllString(rec.Body.String(), -1)
 	if len(colors) == 0 {
 		t.Fatalf("logo has no hex colors to check: %q", rec.Body.String())
 	}
 	for _, c := range colors {
 		if !allowed[strings.ToLower(c)] {
-			t.Errorf("logo color %s is not a brand token value (#ffffff, #e7e7e5, #050505)", c)
+			t.Errorf("logo color %s is not an icon frame color (#1c1c1a, #f5f5f4)", c)
 		}
 	}
 }
