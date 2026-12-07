@@ -187,6 +187,25 @@ func TestNew_StaticRouteServesLogo(t *testing.T) {
 	}
 }
 
+// The 32px header logo is the 64px small-size PNG (issue #1246).
+func TestNew_StaticRouteServesHeaderLogoPNG(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	engine := router.New()
+
+	rec := httptest.NewRecorder()
+	engine.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/static/img/logo-64.png", nil))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d", http.StatusOK, rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "image/png") {
+		t.Errorf("Content-Type = %q, want image/png", ct)
+	}
+	if !strings.HasPrefix(rec.Body.String(), "\x89PNG") {
+		t.Errorf("body is not a PNG")
+	}
+}
+
 // The logo is an <img>, so the page's CSS variables cannot reach it. Its fixed
 // hex colors must be the app-icon family frame's two values (tile #1c1c1a,
 // ring/glyph bone #f5f5f4); the dark tile keeps it visible on both the Light
